@@ -1,0 +1,17 @@
+{
+  "name": "azure-travel-chatbot-a-plus",
+  "version": "1.0.0",
+  "description": "A+ do an website tu van tour du lich tich hop Azure Web Chat, login/logout, admin CRUD tour",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.6",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "sqlite3": "^5.1.7"
+  }
+}

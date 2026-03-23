@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelBot Gemini A+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="brand">TravelBot Gemini A+</div>
+        <div class="subbrand">Website tư vấn tour du lịch tích hợp Google Gemini</div>
+      </div>
+      <div class="top-actions">
+        <button id="showLoginBtn" class="btn btn-light">Đăng nhập</button>
+        <button id="showRegisterBtn" class="btn btn-light">Đăng ký</button>
+        <button id="logoutBtn" class="btn btn-danger hidden">Đăng xuất</button>
+      </div>
+    </header>
+
+    <section class="hero glass">
+      <div class="hero-copy">
+        <span class="badge">Gemini + Login + Admin + Favorites</span>
+        <h1>Chatbot tư vấn tour du lịch bằng Google Gemini</h1>
+        <p>
+          giao diện, đăng ký/đăng nhập/đăng xuất, lưu tour yêu thích,
+          lịch sử chat và khu vực admin CRUD tour.
+        </p>
+        <div class="hero-metrics">
+          <div><strong>6+</strong><span>tour mẫu</span></div>
+          <div><strong>Gemini</strong><span>AI chatbot</span></div>
+          <div><strong>Admin</strong><span>CRUD tour</span></div>
+        </div>
+      </div>
+      <div class="hero-panel card soft-glow">
+        <h3>Tài khoản demo admin</h3>
+        <p><strong>Email:</strong> admin@travelbot.com</p>
+        <p><strong>Password:</strong> admin123</p>
+        <p class="muted">Dùng để vào khu admin thêm/sửa/xóa tour.</p>
+      </div>
+    </section>
+
+    <section class="auth-grid">
+      <div id="loginBox" class="card auth-card">
+        <h3>Đăng nhập</h3>
+        <input type="email" id="loginEmail" placeholder="Email" />
+        <input type="password" id="loginPassword" placeholder="Mật khẩu" />
+        <button id="loginBtn" class="btn btn-primary full">Đăng nhập</button>
+      </div>
+
+      <div id="registerBox" class="card auth-card hidden">
+        <h3>Đăng ký tài khoản</h3>
+        <input type="text" id="registerFullName" placeholder="Họ và tên" />
+        <input type="email" id="registerEmail" placeholder="Email" />
+        <input type="password" id="registerPassword" placeholder="Mật khẩu (ít nhất 6 ký tự)" />
+        <button id="registerBtn" class="btn btn-primary full">Tạo tài khoản</button>
+      </div>
+
+      <div class="card profile-card">
+        <h3>Thông tin phiên làm việc</h3>
+        <p id="welcomeText">Bạn chưa đăng nhập.</p>
+        <div id="roleBadge" class="role-badge hidden"></div>
+        <p class="muted">Chatbot Gemini chỉ mở khi đã đăng nhập.</p>
+      </div>
+    </section>
+
+    <section class="panel-grid">
+      <div class="card tours-panel">
+        <div class="panel-head">
+          <h2>Tour nổi bật</h2>
+          <div class="search-wrap">
+            <input type="text" id="tourSearch" placeholder="Tìm theo điểm đến, loại tour..." />
+          </div>
+        </div>
+        <div id="tourList" class="tour-grid"></div>
+      </div>
+
+      <div class="card chat-panel">
+        <div class="panel-head">
+          <h2>Gemini AI Chat</h2>
+          <span class="mini-note">Tư vấn tour du lịch bằng Google Gemini</span>
+        </div>
+
+        <div id="chatLocked" class="state-box">
+          <strong>Khung chat đang khóa.</strong>
+          <p>Hãy đăng nhập trước để trò chuyện với chatbot Gemini.</p>
+        </div>
+
+        <div id="chatArea" class="hidden">
+          <div id="chatBox" class="webchat"></div>
+          <div class="chat-setup" style="margin-top: 12px;">
+            <input type="text" id="chatInput" placeholder="Ví dụ: Tôi muốn đi Đà Lạt 3 ngày 2 đêm với ngân sách 5 triệu" />
+            <button id="sendChatBtn" class="btn btn-primary">Gửi câu hỏi</button>
+          </div>
+          <p class="muted">Chatbot sẽ trả lời dựa trên Google Gemini và dữ liệu tour của hệ thống.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-grid bottom-grid">
+      <div class="card">
+        <div class="panel-head"><h2>Tour yêu thích</h2></div>
+        <div id="favoriteList" class="stack-list empty-state">Đăng nhập để lưu tour yêu thích.</div>
+      </div>
+      <div class="card">
+        <div class="panel-head"><h2>Lịch sử chat</h2></div>
+        <button id="clearHistoryBtn" class="btn btn-danger">Xóa lịch sử</button>
+        <div id="historyList" class="stack-list empty-state">Chưa có lịch sử chat.</div>
+      </div>
+    </section>
+
+    <section id="adminSection" class="card hidden">
+      <div class="panel-head">
+        <h2>Admin quản lý tour</h2>
+        <span class="mini-note">CRUD tour để demo đầy đủ đồ án</span>
+      </div>
+      <div class="admin-layout">
+        <form id="tourForm" class="admin-form">
+          <input type="hidden" id="tourId" />
+          <input type="text" id="tourName" placeholder="Tên tour" required />
+          <input type="text" id="tourDestination" placeholder="Điểm đến" required />
+          <input type="text" id="tourDuration" placeholder="Thời gian (ví dụ: 3 ngày 2 đêm)" required />
+          <input type="number" id="tourPrice" placeholder="Giá" required />
+          <input type="text" id="tourCategory" placeholder="Loại tour" required />
+          <input type="text" id="tourImageUrl" placeholder="URL ảnh nền" />
+          <textarea id="tourDescription" placeholder="Mô tả tour" rows="4" required></textarea>
+          <label class="checkbox-row"><input type="checkbox" id="tourFeatured" /> Tour nổi bật</label>
+          <div class="admin-actions">
+            <button type="submit" class="btn btn-primary">Lưu tour</button>
+            <button type="button" id="resetTourFormBtn" class="btn btn-light">Làm mới</button>
+          </div>
+        </form>
+        <div id="adminTourTable" class="admin-table-wrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
